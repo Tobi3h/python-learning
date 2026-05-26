@@ -21,7 +21,7 @@ def value_of_card(card):
 
     return (
     10
-    if card in ('J', 'Q', 'K')
+    if card in 'JQK'
     else 1
     if card == 'A'
     else int(card)
@@ -69,7 +69,7 @@ def value_of_ace(card_one, card_two):
 
     return (
     1
-    if 'A' in (card_one, card_two)
+    if 'A' in {card_one, card_two}
     else 11
     if value_of_card(card_one) + value_of_card(card_two) < 11
     else 1
@@ -91,7 +91,7 @@ def is_blackjack(card_one, card_two):
         bool: Is the hand is a blackjack (two cards worth 21).
     """
 
-    return (card_one == 'A' and card_two in ('10', 'K', 'Q','J')) or (card_two == 'A' and card_one in ('10', 'K', 'Q','J'))
+    return (card_one == 'A' and card_two in {'10', 'K', 'Q','J'}) or (card_two == 'A' and card_one in {'10', 'K', 'Q','J'})
 
 
 
@@ -120,4 +120,4 @@ def can_double_down(card_one, card_two):
         bool: Can the hand can be doubled down? (i.e. totals 9, 10 or 11 points).
     """
 
-    return value_of_card(card_one) + value_of_card(card_two) in (9, 10, 11)
+    return value_of_card(card_one) + value_of_card(card_two) in {9, 10, 11}
