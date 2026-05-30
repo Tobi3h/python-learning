@@ -12,7 +12,12 @@ def add_item(current_cart, items_to_add):
         dict: The updated user cart dictionary.
     """
 
-    pass
+    for item in items_to_add:
+        if item in current_cart:
+            current_cart[item] += 1
+        else:
+            current_cart[item] = 1
+    return current_cart
 
 
 def read_notes(notes):
@@ -25,7 +30,8 @@ def read_notes(notes):
         dict: A user shopping cart dictionary.
     """
 
-    pass
+    shopping_cart = dict.fromkeys(notes,1)
+    return shopping_cart
 
 
 def update_recipes(ideas, recipe_updates):
@@ -39,7 +45,8 @@ def update_recipes(ideas, recipe_updates):
         dict: The updated "recipe ideas" dict.
     """
 
-    pass
+    ideas |= recipe_updates
+    return ideas
 
 
 def sort_entries(cart):
@@ -52,7 +59,7 @@ def sort_entries(cart):
         dict: A user's shopping cart sorted in alphabetical order.
     """
 
-    pass
+    return dict(sorted(cart.items()))
 
 
 def send_to_store(cart, aisle_mapping):
@@ -66,7 +73,11 @@ def send_to_store(cart, aisle_mapping):
         dict: The fulfillment dictionary ready to send to store.
     """
 
-    pass
+    result={}
+    for key,value in cart.items():
+        result[key] =  [value, aisle_mapping[key][0], aisle_mapping[key][1]]
+
+    return dict(sorted(result.items(), reverse=True))
 
 
 def update_store_inventory(fulfillment_cart, store_inventory):
@@ -79,5 +90,10 @@ def update_store_inventory(fulfillment_cart, store_inventory):
     Returns:
         dict: The store_inventory updated.
     """
-
-    pass
+    
+    for key,value in fulfillment_cart.items():
+        if value[0] != 0 and store_inventory[key][0] != "Out of Stock":
+            store_inventory[key][0] -= value[0]
+            if store_inventory[key][0] <= 0:
+                store_inventory[key][0] = "Out of Stock"
+    return store_inventory
